@@ -1,0 +1,52 @@
+{
+  "name": "copy-relative-path",
+  "displayName": "Copy Relative Path Button",
+  "description": "Adds a button in the editor title area that copies the active file's path relative to the workspace root.",
+  "version": "0.0.1",
+  "publisher": "local-dev",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "copyRelativePath.copyActive",
+        "title": "Copy Relative Path of Active File",
+        "category": "Copy",
+        "icon": "$(link)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "copyRelativePath.copyActive",
+          "when": "resourcePath != ''",
+          "group": "navigation@+9"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "copyRelativePath.copyActive",
+          "when": "resourcePath != ''"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "npm run compile && vsce package --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.4.0"
+  }
+}
