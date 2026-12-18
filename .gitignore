@@ -1,6 +1,5 @@
 node_modules/
 out/
-*.vsix
 .aws/
 .agents/
 .codex/
